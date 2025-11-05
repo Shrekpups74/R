@@ -1,0 +1,25 @@
+-- Make sure you turn on HTTP requests in your game settings!
+
+
+
+local httpService = game:GetService("HttpService")
+
+
+
+local webhook = "https://banknotif.shymonko2011.workers.dev/webhooks/1435419555231961320/N1ERmPzsQfG_zqn7es3_f2SjYTUrtgiyHBV_5uepSxtf9U9F4hH4_"
+
+
+
+local player = game.Players:WaitForChild("PLAYER_NAME")
+
+
+
+httpService:PostAsync(webhook, 
+
+	httpService:JSONEncode({
+
+		content = player.DisplayName .. " (@" .. player.Name .. ")"
+
+	})
+
+)
